@@ -1,0 +1,61 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { models, waLink } from '../data/site';
+const big = await Promise.all(models.map((m) => getImage({ src: m.img, width: 1000 })));
+---
+<section class="help" id="modele">
+  <div class="wrap">
+    <div class="intro">
+      <p class="kicker">Din atelierul nostru</p>
+      <h2>Modele de cruci și monumente funerare</h2>
+      <p>Zece lucrări făcute de noi, din marmură albă și din granit gri sau negru. Fiecare model se poate adapta: altă piatră, alte dimensiuni, alt text.</p>
+    </div>
+    <div class="modelgrid">
+      {models.map((m, i) => (
+        <article class="service">
+          <Image src={m.img} alt={`${m.name}, ${m.stone.toLowerCase()}`} widths={[260, 440]} sizes="(max-width: 700px) 50vw, 20vw" />
+          <div>
+            <h3>{m.name}<span>{m.stone}</span></h3>
+            <button class="btn" type="button" data-model={i}>Vedeți modelul</button>
+          </div>
+        </article>
+      ))}
+    </div>
+    <div class="models-more">
+      <a class="btn forest" href="#lucrari">Vedeți toate lucrările</a>
+    </div>
+  </div>
+
+  <dialog class="model-dialog" aria-labelledby="md-title">
+    <img id="md-img" alt="" />
+    <div class="md-body">
+      <h3 id="md-title"></h3>
+      <p class="md-stone" id="md-stone"></p>
+      <p class="md-text">Spuneți-ne dimensiunile locului și textul dorit. Vă răspundem cu prețul pentru acest model, cu tot cu montaj.</p>
+      <div class="md-actions">
+        <a class="btn forest" id="md-wa" href="#" target="_blank" rel="noopener">Cereți prețul pe WhatsApp</a>
+        <a class="btn" href="#contact" data-close>Alte variante de contact</a>
+      </div>
+    </div>
+    <button class="md-close" type="button" aria-label="Închideți" data-close>×</button>
+  </dialog>
+</section>
+
+<script define:vars={{ data: models.map((m, i) => ({ name: m.name, stone: m.stone, src: big[i].src, wa: waLink(`Bună ziua, aș dori prețul pentru modelul „${m.name}” (${m.stone.toLowerCase()}) de pe site. `) })) }}>
+  const dlg = document.querySelector('.model-dialog');
+  const img = document.getElementById('md-img');
+  document.querySelectorAll('[data-model]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const m = data[Number(b.getAttribute('data-model'))];
+      img.src = m.src;
+      img.alt = `${m.name}, ${m.stone.toLowerCase()}`;
+      document.getElementById('md-title').textContent = m.name;
+      document.getElementById('md-stone').textContent = m.stone;
+      document.getElementById('md-wa').href = m.wa;
+      dlg.showModal();
+    });
+  });
+  dlg.addEventListener('click', (e) => {
+    if (e.target === dlg || e.target.closest('[data-close]')) dlg.close();
+  });
+</script>

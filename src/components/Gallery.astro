@@ -1,0 +1,24 @@
+---
+import { Image } from 'astro:assets';
+import { plates, waLink } from '../data/site';
+---
+<section class="gallery" id="lucrari">
+  <div class="wrap">
+    <div class="gallerylayout">
+      <div class="galleryintro">
+        <p class="kicker">Galeria atelierului</p>
+        <h2>Lucrări realizate</h2>
+        <p>Granitul lustruit și marmura albă arată altfel în cimitir decât în atelier. Priviți lucrările montate înainte să alegeți.</p>
+        <a class="btn forest" href={waLink('Bună ziua, am văzut lucrările de pe site și aș dori să discutăm despre un model. ')} target="_blank" rel="noopener">Discutați despre un model</a>
+      </div>
+      <div class="plates">
+        {plates.map((p) => (
+          <figure>
+            <Image src={p.img} alt={p.alt} widths={[480, 900]} sizes="(max-width: 700px) 55vw, 40vw" />
+            <figcaption>{p.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

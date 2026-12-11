@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import { services, waLink } from '../data/site';
+---
+<section class="help" id="servicii">
+  <div class="wrap">
+    <div class="intro">
+      <p class="kicker">Serviciile atelierului</p>
+      <h2>Cum vă putem ajuta?</h2>
+      <p>Unele familii vin cu un model deja ales. Altele aduc doar o fotografie a locului și vor să le arătăm ce se potrivește.</p>
+    </div>
+    <div class="servicegrid">
+      {services.map((s) => (
+        <article class="service">
+          <Image src={s.photo.img} alt={s.photo.alt} widths={[480, 760]} sizes="(max-width: 700px) 100vw, 33vw" />
+          <div>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+            {s.href === 'wa'
+              ? <a class="btn" href={waLink(`Bună ziua, aș dori o ofertă pentru placarea unui mormânt. `)} target="_blank" rel="noopener">{s.cta}</a>
+              : <a class="btn" href={s.href}>{s.cta}</a>}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

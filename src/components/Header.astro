@@ -1,0 +1,65 @@
+---
+import { Image } from 'astro:assets';
+import { site, nav } from '../data/site';
+const [first, second, ...rest] = nav;
+---
+<header class="lh">
+  <div class="lh-band">
+    <div class="lh-inner">
+      <span><span class="lh-wide">Atelier de monumente funerare · </span><strong>{site.town}</strong> și împrejurimi</span>
+      <span><span class="lh-wide">Cruci din marmură și granit · </span>Placări de morminte</span>
+    </div>
+  </div>
+  <div class="lh-inner lh-brandrow">
+    <a class="lh-logo" href="#top" aria-label={`${site.name}, începutul paginii`}>
+      <Image src={site.logo} alt="" width={116} height={116} loading="eager" />
+      <span class="lh-word"><b>Cosmin</b><small>Monumente funerare</small></span>
+    </a>
+    <p class="lh-motto">{site.motto}</p>
+    <nav class="lh-desk" aria-label="Meniul atelierului">
+      <div class="lh-cat">
+        <a href={first.href}>{first.label}</a>
+        <details>
+          <summary aria-label="Tipuri de modele"><i class="lh-chev" aria-hidden="true"></i></summary>
+          <div class="lh-pop">{first.sub?.map((s) => <a href={s.href}>{s.label}</a>)}</div>
+        </details>
+      </div>
+      <details>
+        <summary>{second.label}<i class="lh-chev" aria-hidden="true"></i></summary>
+        <div class="lh-pop">{second.sub?.map((s) => <a href={s.href}>{s.label}</a>)}</div>
+      </details>
+      {rest.map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+    <a class="lh-call" href={site.phoneHref} aria-label={`Sunați atelierul la ${site.phone}`}>Sunați atelierul</a>
+  </div>
+  <div class="lh-mobile">
+    <div class="lh-inner lh-mobilebar">
+      <a href="#modele">Modele de monumente</a>
+      <details class="lh-menu">
+        <summary><span class="lh-menuicon" aria-hidden="true"></span>Meniu</summary>
+        <nav class="lh-mobilelinks" aria-label="Meniul atelierului pe mobil">
+          {first.sub?.map((s) => <a href={s.href}>{s.label}</a>)}
+          <details>
+            <summary>{second.label}<i class="lh-chev" aria-hidden="true"></i></summary>
+            <div>{second.sub?.map((s) => <a href={s.href}>{s.label}</a>)}</div>
+          </details>
+          {rest.map((l) => <a href={l.href}>{l.label}</a>)}
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<script>
+  // Meniurile se închid la click pe un link sau în afara lor.
+  const all = () => document.querySelectorAll<HTMLDetailsElement>('.lh details');
+  document.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    all().forEach((d) => {
+      if (!d.contains(t) || t.closest('a')) d.open = false;
+    });
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') all().forEach((d) => (d.open = false));
+  });
+</script>

@@ -1,0 +1,16 @@
+---
+import { Image } from 'astro:assets';
+import { stripPhotos } from '../data/site';
+---
+<a class="strip" href="#modele">
+  <span class="strip-inner">
+    <span class="strip-photos" aria-hidden="true">
+      {stripPhotos.map((p) => <Image src={p.img} alt="" widths={[172]} sizes="86px" loading="eager" />)}
+    </span>
+    <span class="strip-copy">
+      <span class="strip-title">Cruci din marmură albă</span>
+      <span class="strip-offer">Cu înger, inimă sau cruce sculptată, <strong>lucrate în atelierul din Curtici</strong>.</span>
+    </span>
+    <span class="strip-action"><span class="strip-cta-label">Vedeți modelele</span><span class="strip-arrow" aria-hidden="true">→</span></span>
+  </span>
+</a>

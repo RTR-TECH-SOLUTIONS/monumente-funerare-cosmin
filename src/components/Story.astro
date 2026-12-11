@@ -1,0 +1,21 @@
+---
+import { site, waLink } from '../data/site';
+---
+<section class="story">
+  <div class="wrap">
+    <div class="pair">
+      <div class="family" id="despre">
+        <p class="kicker">Despre noi</p>
+        <h2>Lucrăm piatra în atelier și o montăm tot noi</h2>
+        <p>Crucile și monumentele se fac în atelierul din {site.town}. Tot noi turnăm fundația, montăm placarea și așezăm monumentul în cimitir, așa că de lucrare se ocupă aceeași echipă de la început până la capăt.</p>
+        <a class="btn glass" href={site.facebook} target="_blank" rel="noopener">Vedeți atelierul pe Facebook</a>
+      </div>
+      <div class="guide" id="bine-de-stiut">
+        <p class="kicker">Bine de știut</p>
+        <h2>De unde încep?</h2>
+        <p>Pentru prima discuție ajută o fotografie a locului și numele cimitirului. Dacă aveți deja un model în minte, trimiteți-ne o poză cu el.</p>
+        <a class="btn" href={waLink('Bună ziua, vă trimit o fotografie a locului. ')} target="_blank" rel="noopener">Trimiteți o fotografie pe WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,16 @@
+---
+import { Image } from 'astro:assets';
+import { site, shopPhoto, waLink } from '../data/site';
+---
+<section class="shopnote">
+  <div class="wrap">
+    <div class="shopbox">
+      <Image src={shopPhoto.img} alt={shopPhoto.alt} widths={[148]} sizes="74px" />
+      <div>
+        <h2>Transport și montaj în {site.area}</h2>
+        <p>Aducem lucrarea cu mașina atelierului și o montăm direct în cimitir.</p>
+      </div>
+      <a class="btn" href={waLink('Bună ziua, lucrați și în localitatea mea? ')} target="_blank" rel="noopener">Întrebați de localitatea dvs.</a>
+    </div>
+  </div>
+</section>

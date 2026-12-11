@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets';
+import { site, waLink } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <div class="footgrid">
+      <div class="sign">
+        <a class="foot-logo" href="#top" aria-label={`${site.name}, începutul paginii`}>
+          <Image src={site.logo} alt="" width={132} height={132} />
+          <b>Cosmin</b>
+        </a>
+        <p>{site.footerMotto}</p>
+      </div>
+      <div>
+        <h2>Atelier</h2>
+        <a href="#modele">Modele</a>
+        <a href="#servicii">Servicii</a>
+        <a href="#lucrari">Lucrări realizate</a>
+        <a href="#despre">Despre noi</a>
+        <a href="#bine-de-stiut">Bine de știut</a>
+      </div>
+      <div>
+        <h2>Ne găsiți în {site.town}</h2>
+        <p>{site.town}, {site.county}<br />Lucrăm în {site.area}.</p>
+        <a class="footlink" href={site.maps} target="_blank" rel="noopener">Deschideți harta</a>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <a class="ftel" href={site.phoneHref}>{site.phone}<span class="ftel-note">{site.owner}</span></a>
+        <a href={waLink()} target="_blank" rel="noopener">Scrieți-ne pe WhatsApp</a>
+        <a href={site.facebook} target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </div>
+    <div class="base">
+      <span>© {year} {site.name}</span>
+      <span>Cruci din marmură și granit · Placări de morminte</span>
+    </div>
+  </div>
+</footer>

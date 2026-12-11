@@ -1,0 +1,21 @@
+---
+import { Image } from 'astro:assets';
+import { site, heroPhoto, waLink } from '../data/site';
+---
+<section class="hero" id="top">
+  <div class="stage">
+    <Image src={heroPhoto.img} alt={heroPhoto.alt} widths={[700, 1100, 1536]} sizes="(max-width: 700px) 100vw, 77vw" loading="eager" fetchpriority="high" />
+    <div class="shade"></div>
+    <div class="wrap">
+      <div class="hero-text">
+        <p class="kicker">Atelier de monumente funerare în {site.town}</p>
+        <h1>Monumente funerare în {site.town}</h1>
+        <p>Executăm la comandă cruci din marmură și granit și placări complete de morminte. Ne ocupăm de lucrare de la alegerea pietrei până la montajul în cimitir, în {site.area}.</p>
+        <div class="actions">
+          <a class="btn gold" href="#modele">Vedeți modelele</a>
+          <a class="btn glass" href={waLink()} target="_blank" rel="noopener">Discutați cu noi</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
