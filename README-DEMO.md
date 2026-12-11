@@ -20,7 +20,7 @@ Datele sunt toate în `src/data/site.ts`, stilurile în `src/styles/global.css`.
 - **Adresa atelierului și programul**: lipsesc. Harta din subsol duce doar la Curtici.
 - **Pozele**: luate de pe Facebook-ul lui. Pe hero și pe un model am acoperit inscripțiile cu numele defuncților; pozele cu
   nume citibile (copii, persoane în viață) au fost lăsate deoparte.
-- **Paleta**: verdele și auriul Lemeta. La runda de îmbunătățiri, varianta firească e negru și auriu, din logoul lui.
+- **Paleta**: negru cald și bronz auriu din logoul lui, cu alb de marmură; titluri Newsreader, text Figtree. Structura a rămas cea de pe lemeta.ro.
 
 ## La proiectul real
 - Pagini separate pe categorii (cruci marmură, monumente granit, placări), cu poze și prețuri „de la”.
